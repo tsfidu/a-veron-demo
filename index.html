@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A-VERON MVP Demo</title>
+<style>
+:root{
+  --green:#063b2b;--green2:#0f6b4d;--gold:#d6a83a;--bg:#f8f6ef;--text:#1f2933;
+  --muted:#64748b;--border:#e7e2d3;--white:#fff;--red:#b91c1c;--blue:#1d4ed8;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border);backdrop-filter:blur(10px)}
+.nav{max-width:1200px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--green)}
+.logoWrap{position:relative}
+.logo{width:52px;height:52px;border-radius:16px;background:var(--green);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.star{position:absolute;right:-9px;top:-9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--gold);background:white;color:var(--gold);font-weight:900}
+.brand b{display:block;font-size:22px}.brand span{font-size:12px;color:var(--muted);font-weight:700}
+.navBtns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:900}
+.primary{background:var(--green);color:white;box-shadow:0 14px 30px rgba(6,59,43,.18)}
+.light{background:white;color:var(--green);border:1px solid var(--border)}
+.gold{background:var(--gold);color:var(--green)}
+.container{max-width:1200px;margin:0 auto;padding:34px 22px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:70px 22px}
+.pill{display:inline-flex;background:white;border:1px solid rgba(214,168,58,.55);border-radius:999px;padding:10px 16px;color:var(--green);font-weight:900;margin-bottom:18px}
+h1{font-size:52px;line-height:1.05;margin:0;color:var(--green);letter-spacing:-1.4px}
+h2{color:var(--green);margin:0 0 14px;font-size:30px}
+p{line-height:1.7;color:var(--muted)}
+.hero p{font-size:18px}
+.preview{background:white;border:1px solid var(--border);border-radius:32px;padding:22px;box-shadow:0 26px 70px rgba(6,59,43,.12)}
+.previewInner{background:linear-gradient(135deg,var(--green),var(--green2));color:white;border-radius:26px;padding:24px}
+.previewInner h2{color:white}.previewInner p{color:rgba(255,255,255,.7)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.stats div{background:rgba(255,255,255,.12);border-radius:18px;padding:16px}.stats b{display:block;font-size:32px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{background:white;border:1px solid var(--border);border-radius:28px;padding:24px;box-shadow:0 12px 34px rgba(6,59,43,.06)}
+.roleCard{background:linear-gradient(135deg,var(--green),#0b8a61);color:white;text-align:left;border:0}.roleCard h3{font-size:24px;margin:12px 0;color:white}.roleCard p{color:rgba(255,255,255,.75)}
+.auth{max-width:760px;margin:0 auto;background:white;border:1px solid var(--border);border-radius:32px;padding:26px;box-shadow:0 18px 50px rgba(6,59,43,.10)}
+.formGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+label{display:block;font-weight:900;color:var(--green);text-align:left}
+input,select,textarea{width:100%;margin-top:8px;border:1px solid #cbd5e1;border-radius:16px;padding:13px 15px;outline:none;background:white}
+textarea{min-height:92px}
+input:focus,textarea:focus,select:focus{border-color:#0b8a61;box-shadow:0 0 0 4px rgba(11,138,97,.12)}
+.wide{grid-column:1/-1}
+.note{background:#ecfdf5;border:1px solid #cdebd8;border-radius:22px;padding:16px;margin:14px 0;color:#334155}
+.error{background:#fee2e2;color:var(--red);border:1px solid #fecaca;border-radius:16px;padding:12px;margin:10px 0;font-weight:800}
+.success{background:#ecfdf5;color:var(--green);border:1px solid #bbf7d0;border-radius:16px;padding:12px;margin:10px 0;font-weight:800}
+.demo{font-size:14px;text-align:left;line-height:1.65}
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+aside{background:var(--green);color:white;padding:22px;position:sticky;top:0;height:100vh}
+.sideBrand{display:flex;align-items:center;gap:12px;margin-bottom:24px}.sideBrand .logo{background:var(--gold);color:var(--green);box-shadow:none}
+aside button{display:block;width:100%;border:0;border-radius:16px;background:transparent;color:rgba(255,255,255,.78);padding:13px;text-align:left;font-weight:900;margin:6px 0}
+aside button:hover,aside button.active{background:white;color:var(--green)}
+main{padding:24px}
+.dashTop{display:flex;justify-content:space-between;align-items:center;gap:18px;background:white;border:1px solid var(--border);border-radius:26px;padding:18px 22px;margin-bottom:20px}
+.dashTop h1{font-size:30px}.dashTop p{margin:4px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.metric{background:white;border:1px solid var(--border);border-radius:24px;padding:18px;color:var(--muted);font-weight:900}.metric b{display:block;color:var(--green);font-size:30px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:white;border:1px solid var(--border);border-radius:28px;padding:22px;margin-bottom:20px;box-shadow:0 10px 30px rgba(6,59,43,.05)}
+.sections{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sections button{border:1px solid var(--border);background:#fbfaf5;border-radius:18px;padding:14px;text-align:left;color:var(--green);font-weight:900}
+.sections button.active{background:var(--green);color:white}
+.sub{display:flex;justify-content:space-between;align-items:center;width:100%;border:1px solid var(--border);background:#fbfaf5;border-radius:16px;padding:14px;margin:8px 0;font-weight:900;color:var(--text)}
+.table{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:white}
+.tr{display:grid;grid-template-columns:.55fr 1fr 1fr .8fr .7fr;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--border)}
+.tr:last-child{border-bottom:0}.tr small{display:block;color:var(--muted);margin-top:4px}
+.badge{display:inline-block;background:#ecfdf5;color:var(--green);border:1px solid #bbf7d0;border-radius:999px;padding:7px 10px;font-weight:900;font-size:12px}
+.chatList{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow:auto}
+.bubble{max-width:82%;background:#fbfaf5;border:1px solid var(--border);border-radius:20px;padding:13px;line-height:1.55}
+.bubble.mine{margin-left:auto;background:var(--green);color:white}.bubble b{display:block;font-size:12px;color:#0b8a61;margin-bottom:5px}.bubble.mine b{color:var(--gold)}
+.chatInput{display:flex;gap:10px;margin-top:14px}.chatInput input{margin:0}.chatInput button{white-space:nowrap}
+.adminHeader{background:#0f172a;color:white;padding:16px 24px;display:flex;align-items:center;justify-content:space-between}.adminHeader .brand{color:white}.adminHeader .brand span{color:rgba(255,255,255,.6)}
+.adminLayout{max-width:1200px;margin:0 auto;padding:24px}
+.reg{background:#fbfaf5;border:1px solid var(--border);border-radius:20px;padding:16px;margin:12px 0}.reg b{color:var(--green)}.reg p{margin:6px 0;color:#334155}.reg small{display:block;color:var(--muted);line-height:1.55}
+.fileList{font-size:13px;color:var(--muted);margin-top:7px}
+@media(max-width:920px){
+  .hero,.app,.grid2{grid-template-columns:1fr}.cards,.metrics,.formGrid{grid-template-columns:1fr}.wide{grid-column:auto}
+  aside{height:auto;position:relative}.hero h1,h1{font-size:36px}.tr{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.chatInput{display:block}.chatInput button{margin-top:10px}.sections{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const ADMIN_EMAIL='admin@a-veron.kz';
+const ADMIN_PASSWORD='Admin2026!';
+const ADMIN_CODE='A-VERON-ADMIN-2026';
+
+const sections=[
+ {title:'Банк / касса',icon:'🏦',client:['Загрузите данные по банку','Загрузите данные по кассе'],accountant:['Открыть данные по банку','Открыть данные по кассе'],auditor:['Проверка исполнения по банку','Проверка исполнения по кассе']},
+ {title:'Покупка / Импорт',icon:'🛒',client:['Загрузите данные для оформления СНТ и ф. 328.00','Загрузите данные по ГТД','Загрузите данные по ТМЗ и услугам по РК'],accountant:['Открыть данные для оформления СНТ','Открыть данные по ГТД','Открыть данные по ТМЗ и услугам по РК'],auditor:['Проверка исполнения для оформления СНТ','Проверка исполнения по ГТД']},
+ {title:'Продажа / Экспорт',icon:'📄',client:['Загрузите данные для счета на оплату','Загрузите данные для акта выполненных работ','Загрузите данные для накладной','Загрузите данные для ЭСФ'],accountant:['Открыть данные для счета','Открыть данные для акта','Открыть данные для накладной','Открыть данные для ЭСФ'],auditor:['Проверка счетов','Проверка актов','Проверка ЭСФ']},
+ {title:'Зарплата / Кадры',icon:'👥',client:['Загрузите данные по сотрудникам','Загрузите табель','Загрузите данные по зарплате'],accountant:['Открыть данные по сотрудникам','Открыть табель','Открыть данные по зарплате'],auditor:['Проверка начисления зарплаты','Проверка кадровых документов']},
+ {title:'Налоговая / Стат. отчетность',icon:'📊',client:['Загрузите данные для налоговой отчетности','Загрузите уведомления налоговых органов'],accountant:['Открыть данные для отчетности','Открыть уведомления налоговых органов'],auditor:['Проверка подготовки отчетности','Проверка уведомлений']},
+ {title:'Прочие операции',icon:'➕',client:['Создать индивидуальный запрос бухгалтеру','Загрузить прочие документы'],accountant:['Открыть прочие запросы','Обработать индивидуальный запрос'],auditor:['Проверка прочих запросов']}
+];
+
+const demoUsers=[
+ {id:'u1',role:'client',roleTitle:'Клиент — A-VERON',companyName:'ТОО «Altyn Trade»',bin:'230140000001',address:'г. Астана, офис 1201',contractDetails:'Договор №15 от 01.05.2026 на сумму 2 500 000 ₸',email:'client@altyn.kz',login:'client@altyn.kz',password:'Client2026!',phone:'+7 701 000 00 01',registeredAt:'12.05.2026, 10:15'},
+ {id:'u2',role:'accountant',roleTitle:'Бухгалтер — A-VERON',fullName:'Сидорова Алия Ермековна',iin:'900101300001',identityCard:'№048512345, выдано МВД РК',residenceAddress:'г. Астана',employmentContract:'ТД №07 от 01.05.2026',email:'accountant@averon.kz',login:'accountant@averon.kz',password:'Accountant2026!',phone:'+7 701 000 00 02',registeredAt:'12.05.2026, 10:35'},
+ {id:'u3',role:'auditor',roleTitle:'Аудитор — A-VERON',fullName:'Петров Руслан Серикович',iin:'850505300002',identityCard:'№039912345, выдано МВД РК',residenceAddress:'г. Астана',employmentContract:'ТД №11 от 01.05.2026',email:'auditor@averon.kz',login:'auditor@averon.kz',password:'Auditor2026!',phone:'+7 701 000 00 03',registeredAt:'12.05.2026, 11:10'}
+];
+const demoRequests=[
+ {id:'AV-001',clientId:'u1',client:'ТОО «Altyn Trade»',section:'Продажа / Экспорт',subsection:'Акт выполненных работ и ЭСФ',description:'Оформить акт и ЭСФ по договору.',status:'В работе',files:['contract.pdf'],createdAt:'12.05.2026, 10:22'},
+ {id:'AV-002',clientId:'u1',client:'ТОО «Altyn Trade»',section:'Банк / касса',subsection:'Банковская выписка',description:'Обработать банковскую выписку за апрель.',status:'Требуется уточнение',files:[],createdAt:'12.05.2026, 10:44'}
+];
+const demoMessages=[
+ {id:'m1',requestId:'AV-001',senderRole:'client',senderName:'Клиент',text:'Загрузили договор и сумму для акта. Просим оформить документ сегодня.',time:'10:20'},
+ {id:'m2',requestId:'AV-001',senderRole:'accountant',senderName:'Бухгалтер',text:'Принято. Уточните, пожалуйста, дату оказания услуги.',time:'10:34'},
+ {id:'m3',requestId:'AV-001',senderRole:'client',senderName:'Клиент',text:'Дата оказания услуги: 30.04.2026.',time:'10:41'}
+];
+
+let state={
+ page:'home',
+ currentUser:null,
+ selectedRole:null,
+ users:load('av_users',demoUsers),
+ requests:load('av_requests',demoRequests),
+ messages:load('av_messages',demoMessages),
+ activeSection:0,
+ selectedRequestId:'AV-001',
+ adminQuick:false,
+ loginError:'',
+ regSuccess:'',
+ form:{},
+ loginForm:{login:'',password:'',code:''},
+ createForm:{subsection:'',description:'',files:[]},
+ chatText:''
+};
+const root=document.getElementById('root');
+function load(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function set(p){Object.assign(state,p);render()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+function roleTitle(r){return r==='client'?'Клиент — A-VERON':r==='accountant'?'Бухгалтер — A-VERON':r==='auditor'?'Аудитор — A-VERON':'Администратор — A-VERON'}
+function roleIcon(r){return r==='client'?'👤':r==='accountant'?'🧾':r==='auditor'?'🛡️':'★'}
+function update(path,val){let [obj,key]=path.split('.'); state[obj][key]=val; render();}
+function logout(){set({page:'home',currentUser:null,selectedRole:null,loginError:''})}
+
+function render(){
+ if(state.page==='home') home();
+ if(state.page==='login') login();
+ if(state.page==='register') register();
+ if(state.page==='dashboard') dashboard();
+}
+
+function topNav(){
+ return `<header class="top"><div class="nav">
+   <div class="brand"><div class="logoWrap"><div class="logo">AV</div><button class="star" onclick="set({page:'login',adminQuick:true,loginForm:{login:'${ADMIN_EMAIL}',password:'${ADMIN_PASSWORD}',code:'${ADMIN_CODE}'}})">★</button></div><div><b>A-VERON</b><span>Cloud accounting workflow</span></div></div>
+   <div class="navBtns"><button class="btn light" onclick="set({page:'login',adminQuick:false,loginForm:{login:'',password:'',code:''}})">Войти</button><button class="btn primary" onclick="set({page:'register',selectedRole:null,form:{}})">Зарегистрироваться</button></div>
+ </div></header>`;
+}
+function home(){
+ root.innerHTML=topNav()+`<main class="hero container">
+  <section><div class="pill">HTML MVP для демонстрации</div><h1>A-VERON — связь клиента, бухгалтера и аудитора</h1><p>В этом демо можно зарегистрировать пользователя, войти по логину и паролю, создать заявку Клиентом и увидеть эту заявку в кабинете Бухгалтера.</p><div class="navBtns"><button class="btn primary" onclick="set({page:'register',selectedRole:null,form:{}})">Начать регистрацию</button><button class="btn light" onclick="set({page:'login',adminQuick:false})">Войти в систему</button></div></section>
+  <section class="preview"><div class="previewInner"><span>Дашборд A-VERON</span><h2>Демонстрация связи ролей</h2><p>Клиент → заявка → Бухгалтер → чат → статус</p><div class="stats"><div>Пользователи<b>${state.users.length}</b></div><div>Заявки<b>${state.requests.length}</b></div><div>Сообщения<b>${state.messages.length}</b></div><div>Роли<b>4</b></div></div></div></section>
+ </main>
+ <section class="container"><h2>Что работает в HTML-версии</h2><div class="cards">
+   <div class="card"><h3>Регистрация</h3><p>Клиент, бухгалтер и аудитор регистрируются с разными формами.</p></div>
+   <div class="card"><h3>Вход</h3><p>После регистрации пользователь входит по логину и паролю.</p></div>
+   <div class="card"><h3>Заявки</h3><p>Клиент создает заявку, бухгалтер видит ее в своем кабинете.</p></div>
+ </div></section>`;
+}
+function login(){
+ const isAdmin=state.adminQuick;
+ root.innerHTML=`<div class="container"><button class="btn light" onclick="set({page:'home'})">← На главную</button><div class="auth" style="margin-top:24px;text-align:center"><div class="logo" style="margin:0 auto 16px">AV</div><h2>Вход в A-VERON</h2><p>Введите логин и пароль. Для администратора используйте звездочку возле логотипа AV.</p>
+ ${state.loginError?`<div class="error">${esc(state.loginError)}</div>`:''}
+ <form onsubmit="doLogin(event)" class="formGrid">
+  <label class="wide">Логин<input type="email" required value="${esc(state.loginForm.login)}" oninput="update('loginForm.login',this.value)" placeholder="email"></label>
+  <label class="wide">Пароль<input type="password" required value="${esc(state.loginForm.password)}" oninput="update('loginForm.password',this.value)" placeholder="пароль"></label>
+  ${isAdmin?`<label class="wide">Служебный код администратора<input type="password" value="${esc(state.loginForm.code)}" oninput="update('loginForm.code',this.value)"></label>`:''}
+  <button class="btn primary wide">Войти</button>
+ </form>
+ <div class="note demo"><b>Демо-доступы:</b><br>Клиент: client@altyn.kz / Client2026!<br>Бухгалтер: accountant@averon.kz / Accountant2026!<br>Аудитор: auditor@averon.kz / Auditor2026!<br>Администратор: admin@a-veron.kz / Admin2026!</div>
+ <button class="btn light" onclick="set({page:'register',selectedRole:null,form:{}})">Нет аккаунта? Зарегистрироваться</button>
+ </div></div>`;
+}
+function doLogin(e){
+ e.preventDefault();
+ const {login,password,code}=state.loginForm;
+ if(login===ADMIN_EMAIL && password===ADMIN_PASSWORD && (!state.adminQuick || code===ADMIN_CODE)){
+   set({currentUser:{id:'admin',role:'admin',roleTitle:'Администратор — A-VERON',login:ADMIN_EMAIL},page:'dashboard',loginError:''}); return;
+ }
+ const u=state.users.find(x=>x.login===login && x.password===password);
+ if(!u){set({loginError:'Неверный логин или пароль. Проверьте данные входа.'});return}
+ set({currentUser:u,page:'dashboard',loginError:'',selectedRequestId:state.requests[0]?.id||''});
+}
+function register(){
+ if(!state.selectedRole){
+  root.innerHTML=`<div class="container"><button class="btn light" onclick="set({page:'home'})">← На главную</button><h1 style="margin-top:24px">Регистрация в A-VERON</h1><p>Выберите роль пользователя.</p><div class="cards">
+    ${['client','accountant','auditor'].map(r=>`<button class="card roleCard" onclick="set({selectedRole:'${r}',form:{}})"><div style="font-size:42px">${roleIcon(r)}</div><h3>${roleTitle(r)}</h3><p>${r==='client'?'Подает данные и заявки':r==='accountant'?'Получает и обрабатывает заявки':'Контролирует качество'}</p></button>`).join('')}
+  </div></div>`; return;
+ }
+ const r=state.selectedRole, f=state.form;
+ let fields='';
+ if(r==='client') fields=`
+   ${field('companyName','Наименование ТОО / ИП',f.companyName)}
+   ${field('bin','БИН / ИИН',f.bin)}
+   ${field('address','Адрес ТОО / ИП',f.address,'text',true)}
+   ${field('contractDetails','Номер, дата и сумма договора',f.contractDetails,'text',true)}
+ `;
+ if(r==='accountant'||r==='auditor') fields=`
+   ${field('fullName','ФИО',f.fullName)}
+   ${field('iin','ИИН',f.iin)}
+   ${field('identityCard','Данные удостоверения личности',f.identityCard)}
+   ${field('residenceAddress','Адрес проживания',f.residenceAddress)}
+   ${field('employmentContract','Дата и номер трудового договора',f.employmentContract,'text',true)}
+ `;
+ root.innerHTML=`<div class="container"><button class="btn light" onclick="set({selectedRole:null})">← Изменить роль</button><div class="auth" style="margin-top:24px"><h2>${roleTitle(r)}</h2><form class="formGrid" onsubmit="doRegister(event)">
+  ${fields}
+  ${field('email','Электронная почта',f.email,'email')}
+  ${field('phone','Номер телефона',f.phone)}
+  ${field('login','Логин',f.login||f.email||'','email')}
+  ${field('password','Пароль',f.password,'password')}
+  <div class="note wide">После регистрации система переведет вас на страницу входа. Там нужно войти по логину и паролю.</div>
+  <button class="btn primary wide">Зарегистрироваться</button>
+ </form></div></div>`;
+}
+function field(key,label,val='',type='text',wide=false){return `<label class="${wide?'wide':''}">${label}<input type="${type}" required value="${esc(val)}" oninput="regInput('${key}',this.value)"></label>`}
+function regInput(k,v){state.form[k]=v;if(k==='email')state.form.login=v;render()}
+function doRegister(e){
+ e.preventDefault();
+ const u={...state.form,id:'u'+Date.now(),role:state.selectedRole,roleTitle:roleTitle(state.selectedRole),registeredAt:new Date().toLocaleString('ru-RU')};
+ state.users=[u,...state.users];save('av_users',state.users);
+ set({page:'login',selectedRole:null,loginForm:{login:u.login,password:'',code:''},regSuccess:'Пользователь зарегистрирован. Войдите по логину и паролю.'});
+}
+function dashboard(){
+ if(!state.currentUser){set({page:'login'});return}
+ if(state.currentUser.role==='admin'){admin();return}
+ const u=state.currentUser, role=u.role;
+ const list=role==='client'?state.requests.filter(r=>r.clientId===u.id||r.client===u.companyName):state.requests;
+ const active=sections[state.activeSection]||sections[0];
+ root.innerHTML=`<div class="app"><aside><div class="sideBrand"><div class="logo">AV</div><div><b>A-VERON</b><br><small>${roleTitle(role)}</small></div></div>
+ ${sections.map((s,i)=>`<button class="${i===state.activeSection?'active':''}" onclick="set({activeSection:${i}})">${s.icon} ${s.title}</button>`).join('')}
+ <button onclick="logout()">Выйти</button></aside><main>
+ <div class="dashTop"><div><h1>${roleTitle(role)}</h1><p>${esc(u.companyName||u.fullName||u.login)}</p></div><button class="btn primary" onclick="logout()">Выйти</button></div>
+ <div class="metrics"><div class="metric">Мои заявки<b>${list.length}</b></div><div class="metric">В работе<b>${list.filter(x=>x.status.includes('работ')).length}</b></div><div class="metric">Сообщения<b>${state.messages.length}</b></div><div class="metric">Пользователи<b>${state.users.length}</b></div></div>
+ <div class="grid2"><section class="panel"><h2>Разделы</h2><div class="sections">${sections.map((s,i)=>`<button class="${i===state.activeSection?'active':''}" onclick="set({activeSection:${i}})">${s.icon}<br>${s.title}</button>`).join('')}</div></section>
+ <section class="panel"><h2>${active.icon} ${active.title}</h2>${(active[role]||[]).map(x=>`<button class="sub">${x}<span>→</span></button>`).join('')}${role==='client'?createRequestForm(active.title):''}</section></div>
+ ${requestsTable(list)}
+ ${chatPanel()}
+ </main></div>`;
+}
+function createRequestForm(section){
+ const f=state.createForm;
+ return `<form class="note" onsubmit="createRequest(event)"><b>Подать заявку бухгалтеру</b>
+  <input placeholder="Подраздел / задача" required value="${esc(f.subsection)}" oninput="update('createForm.subsection',this.value)">
+  <textarea placeholder="Описание заявки" required oninput="update('createForm.description',this.value)">${esc(f.description)}</textarea>
+  <input type="file" multiple onchange="fileNames(this.files)">
+  <div class="fileList">${(f.files||[]).length?'Файлы: '+f.files.join(', '):'Файлы пока не выбраны'}</div>
+  <button class="btn primary" style="margin-top:10px">Отправить заявку</button>
+ </form>`;
+}
+function fileNames(files){state.createForm.files=Array.from(files).map(f=>f.name);render()}
+function createRequest(e){
+ e.preventDefault();
+ const u=state.currentUser, f=state.createForm, active=sections[state.activeSection];
+ const req={id:'AV-'+String(state.requests.length+1).padStart(3,'0'),clientId:u.id,client:u.companyName||u.fullName||u.login,section:active.title,subsection:f.subsection,description:f.description,status:'Отправлено бухгалтеру',files:f.files||[],createdAt:new Date().toLocaleString('ru-RU')};
+ state.requests=[req,...state.requests];save('av_requests',state.requests);
+ state.messages.push({id:'m'+Date.now(),requestId:req.id,senderRole:'client',senderName:'Клиент',text:'Создана новая заявка: '+f.description,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});save('av_messages',state.messages);
+ set({createForm:{subsection:'',description:'',files:[]},selectedRequestId:req.id});
+}
+function requestsTable(list){
+ return `<section class="panel"><h2>${state.currentUser.role==='accountant'?'Входящие заявки от клиентов':'Заявки'}</h2><div class="table">${list.map(r=>`<div class="tr" onclick="set({selectedRequestId:'${r.id}'})"><b>${r.id}</b><span>${esc(r.client)}<small>${esc(r.section)}</small></span><span>${esc(r.subsection)}</span><span class="badge">${esc(r.status)}</span><span>${(r.files||[]).length} файл.</span></div>`).join('')||'<div style="padding:18px">Заявок пока нет</div>'}</div></section>`;
+}
+function chatPanel(){
+ const id=state.selectedRequestId || state.requests[0]?.id || '';
+ const list=state.messages.filter(m=>m.requestId===id);
+ return `<section class="panel"><h2>Чат по заявке ${esc(id)}</h2><div class="chatList">${list.map(m=>`<div class="bubble ${m.senderRole===state.currentUser.role?'mine':''}"><b>${esc(m.senderName)} • ${esc(m.time)}</b>${esc(m.text)}</div>`).join('')||'<p>Сообщений пока нет</p>'}</div>
+ <div class="chatInput"><input placeholder="Написать сообщение..." value="${esc(state.chatText)}" oninput="set({chatText:this.value})"><button class="btn primary" onclick="sendMsg()">Отправить</button></div></section>`;
+}
+function sendMsg(){
+ if(!state.chatText.trim())return;
+ const role=state.currentUser.role;
+ state.messages.push({id:'m'+Date.now(),requestId:state.selectedRequestId,senderRole:role,senderName:role==='client'?'Клиент':role==='accountant'?'Бухгалтер':role==='auditor'?'Аудитор':'Администратор',text:state.chatText,time:new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+ save('av_messages',state.messages);set({chatText:''});
+}
+function admin(){
+ root.innerHTML=`<div><header class="adminHeader"><div class="brand"><div class="logo">★</div><div><b>Администратор — A-VERON</b><span>${state.currentUser.login}</span></div></div><button class="btn light" onclick="logout()">Выйти</button></header><main class="adminLayout">
+ <div class="metrics"><div class="metric">Пользователи<b>${state.users.length}</b></div><div class="metric">Заявки<b>${state.requests.length}</b></div><div class="metric">Сообщения<b>${state.messages.length}</b></div><div class="metric">Клиенты<b>${state.users.filter(u=>u.role==='client').length}</b></div></div>
+ <div class="grid2"><section class="panel"><h2>Регистрации</h2>${state.users.map(u=>`<div class="reg"><b>${esc(u.roleTitle)}</b><p>${esc(u.companyName||u.fullName||'—')}</p><small>Логин: ${esc(u.login)} | Телефон: ${esc(u.phone||'—')}</small><small>БИН/ИИН: ${esc(u.bin||u.iin||'—')}</small><small>Договор: ${esc(u.contractDetails||u.employmentContract||'—')}</small></div>`).join('')}</section>
+ <section class="panel"><h2>Все сообщения</h2>${state.messages.map(m=>`<div class="reg"><b>${esc(m.senderName)} — ${esc(m.requestId)}</b><p>${esc(m.text)}</p><small>${esc(m.time)}</small></div>`).join('')}</section></div>
+ ${requestsTable(state.requests)}
+ </main></div>`;
+}
+render();
+</script>
+</body>
+</html>
